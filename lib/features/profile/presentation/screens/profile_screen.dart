@@ -732,9 +732,7 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            authUser?.isEmailConfirmed == true
-                                ? 'Akun Cloud Terverifikasi'
-                                : 'Sesi Cloud Aktif',
+                            'Sesi Cloud Aktif',
                             style: AppTypography.caption.copyWith(
                               color: isDark ? AppColors.incomeDark : AppColors.incomeLight,
                               fontWeight: FontWeight.w600,
