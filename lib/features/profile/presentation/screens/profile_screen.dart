@@ -16,17 +16,16 @@ import '../../../auth/domain/entities/auth_user.dart';
 import '../../../security/presentation/widgets/pin_setup_sheet.dart';
 import '../../../security/presentation/widgets/pin_verify_sheet.dart';
 
-/// Halaman Profil Pengguna — MyFinance Minimal & Human-Centric.
+/// Halaman Profil Pengguna — MyFinance Minimal & Clean UI.
 ///
-/// Karakteristik Desain:
-/// - Hero Profile Avatar dengan inisial nama/email dan badge cloud terverifikasi.
-/// - Menghilangkan tools/jargon teknis database yang tidak dibutuhkan pengguna (misal: "PostgreSQL RLS terisolasi & TLS 1.3").
-/// - Menyediakan fitur yang esensial & dibutuhkan pengguna pada umumnya:
-///   1. Informasi Akun (Nama, Email, No. HP, Member Sejak).
-///   2. Penyimpanan Cloud (Kapasitas Struk & Bersihkan Cache Gambar).
-///   3. Keamanan Akun (Kunci PIN/Biometrik & Ubah Kata Sandi).
-///   4. Bantuan & Informasi (Pusat Bantuan FAQ, Hubungi Dukungan CS, Kebijakan Privasi, Tentang Aplikasi).
-///   5. Keluar dari Akun (Sign Out).
+/// Desain Ringan & Elegan:
+/// - Hero Profile Avatar dengan inisial dan badge status cloud.
+/// - Tile aksi sederhana satu baris (single-line) tanpa deskripsi panjang terpotong.
+/// - Informasi Akun terstruktur rapi.
+/// - Penyimpanan Cloud yang informatif dengan pembersih cache perangkat.
+/// - Keamanan Akun terintegrasi (PIN & Biometrik).
+/// - Bantuan & Informasi ramah pengguna (FAQ, Dukungan CS, Privasi, Tentang).
+/// - Tombol Keluar dari Akun.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -751,52 +750,47 @@ class ProfileScreen extends ConsumerWidget {
 
               const SizedBox(height: 28),
 
-              // Group 1: INFORMASI AKUN (Nama, Email, Nomor Telepon, Member Sejak)
+              // Group 1: INFORMASI AKUN
               _buildSectionHeader('INFORMASI AKUN', isDark),
               _buildGroupCard(
                 isDark: isDark,
                 borderColor: borderColor,
                 cardColor: cardColor,
                 children: [
-                  // 1. Nama Lengkap
-                  _buildProfileTile(
+                  _buildInfoTile(
                     icon: Icons.person_outline_rounded,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Nama Lengkap',
-                    value: (name != null && name.trim().isNotEmpty) ? name.trim() : 'Belum diisi (Ketuk untuk menambah)',
+                    value: (name != null && name.trim().isNotEmpty) ? name.trim() : 'Belum diisi',
                     isDark: isDark,
                     showChevron: true,
                     onTap: () => _showEditProfileModal(context, ref, authUser),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // 2. Alamat Email
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildInfoTile(
                     icon: Icons.mail_outline_rounded,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Alamat Email',
                     value: email,
                     isDark: isDark,
                     onTap: () => _copyToClipboard(context, email, 'Email'),
-                    trailing: Icon(Icons.copy_rounded, size: 16, color: textSecondary),
+                    trailing: Icon(Icons.copy_rounded, size: 16, color: textSecondary.withValues(alpha: 0.8)),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // 3. Nomor Telepon
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildInfoTile(
                     icon: Icons.phone_outlined,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Nomor Telepon',
-                    value: (phone != null && phone.trim().isNotEmpty)
-                        ? phone.trim()
-                        : 'Belum diatur (Ketuk untuk menambah)',
+                    value: (phone != null && phone.trim().isNotEmpty) ? phone.trim() : 'Belum diatur',
                     isDark: isDark,
                     trailingBadge: (phone != null && phone.trim().isNotEmpty) ? 'Terdaftar' : null,
                     showChevron: true,
                     onTap: () => _showEditProfileModal(context, ref, authUser),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // 4. Member Sejak
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildInfoTile(
                     icon: Icons.calendar_today_outlined,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Member Sejak',
                     value: createdAtStr,
                     isDark: isDark,
@@ -804,17 +798,18 @@ class ProfileScreen extends ConsumerWidget {
                 ],
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
 
-              // Group 2: PENYIMPANAN CLOUD (Kapasitas Gambar Struk & Bersihkan Cache)
+              // Group 2: PENYIMPANAN CLOUD
               _buildSectionHeader('PENYIMPANAN CLOUD', isDark),
               _buildGroupCard(
                 isDark: isDark,
                 borderColor: borderColor,
                 cardColor: cardColor,
                 children: [
-                  _buildProfileTile(
-                    icon: Icons.receipt_long_outlined,
+                  _buildInfoTile(
+                    icon: Icons.cloud_outlined,
+                    iconColor: const Color(0xFF0EA5E9),
                     title: 'Kapasitas Gambar Struk',
                     value: storageBytesAsync.when(
                       data: (bytes) => _formatStorageSize(bytes),
@@ -824,21 +819,20 @@ class ProfileScreen extends ConsumerWidget {
                     isDark: isDark,
                     trailingBadge: 'Cloud Storage',
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildActionTile(
                     icon: Icons.cleaning_services_outlined,
+                    iconColor: const Color(0xFFF59E0B),
                     title: 'Bersihkan Cache Gambar',
-                    value: 'Kosongkan memori sementara pratinjau struk',
                     isDark: isDark,
-                    showChevron: true,
                     onTap: () => _clearImageCache(context),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
 
-              // Group 3: KEAMANAN & KREDENSIAL (Kunci PIN/Biometrik, Ubah PIN, Reset Kata Sandi)
+              // Group 3: KEAMANAN & KREDENSIAL
               _buildSectionHeader('KEAMANAN & KREDENSIAL', isDark),
               _buildGroupCard(
                 isDark: isDark,
@@ -848,32 +842,42 @@ class ProfileScreen extends ConsumerWidget {
                   // Switch Kunci Aplikasi
                   SwitchListTile.adaptive(
                     value: lockState.isAppLockEnabled,
-                    activeColor: isDark ? AppColors.incomeDark : AppColors.incomeLight,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                    activeColor: isDark ? const Color(0xFF22C55E) : AppColors.incomeLight,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
                     secondary: Container(
-                      width: 32,
-                      height: 32,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
-                        color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: isDark ? 0.2 : 0.12),
-                        borderRadius: BorderRadius.circular(8),
+                        color: (lockState.isAppLockEnabled
+                                ? (isDark ? const Color(0xFF22C55E) : AppColors.incomeLight)
+                                : (isDark ? Colors.white70 : Colors.black54))
+                            .withValues(alpha: isDark ? 0.16 : 0.1),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         Icons.lock_outline_rounded,
-                        color: isDark ? AppColors.incomeDark : AppColors.incomeLight,
-                        size: 17,
+                        color: lockState.isAppLockEnabled
+                            ? (isDark ? const Color(0xFF22C55E) : AppColors.incomeLight)
+                            : (isDark ? Colors.white70 : Colors.black54),
+                        size: 18,
                       ),
                     ),
                     title: Text(
                       'Kunci Aplikasi',
-                      style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                        color: isDark ? Colors.white : AppColors.textPrimaryLight,
+                        letterSpacing: -0.2,
+                      ),
                     ),
                     subtitle: Text(
                       lockState.isAppLockEnabled
                           ? (lockState.isBiometricsAvailable && lockState.isBiometricsEnabled
-                              ? 'Aktif • Dilindungi ${lockState.biometricLabel} & PIN'
-                              : 'Aktif • Dilindungi PIN 6-digit')
-                          : 'Minta PIN atau Biometrik saat membuka aplikasi',
-                      style: AppTypography.caption.copyWith(color: textSecondary),
+                              ? 'Aktif • ${lockState.biometricLabel} & PIN'
+                              : 'Aktif • PIN 6-digit')
+                          : 'Nonaktif',
+                      style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
                     onChanged: (enabled) async {
                       unawaited(AppHaptics.light());
@@ -903,12 +907,11 @@ class ProfileScreen extends ConsumerWidget {
                   ),
 
                   if (lockState.isAppLockEnabled) ...[
-                    Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-                    _buildProfileTile(
+                    Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                    _buildActionTile(
                       icon: Icons.pin_outlined,
+                      iconColor: const Color(0xFF10B981),
                       title: 'Ubah Kode Sandi PIN',
-                      value: 'Ganti 6-digit PIN kode sandi aplikasi Anda',
-                      showChevron: true,
                       isDark: isDark,
                       onTap: () async {
                         unawaited(AppHaptics.light());
@@ -933,27 +936,28 @@ class ProfileScreen extends ConsumerWidget {
                     ),
 
                     if (lockState.isBiometricsAvailable) ...[
-                      Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
+                      Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
                       SwitchListTile.adaptive(
                         value: lockState.isBiometricsEnabled,
-                        activeColor: isDark ? AppColors.incomeDark : AppColors.incomeLight,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        activeColor: isDark ? const Color(0xFF22C55E) : AppColors.incomeLight,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
                         secondary: Container(
-                          width: 32,
-                          height: 32,
+                          width: 34,
+                          height: 34,
                           decoration: BoxDecoration(
-                            color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: isDark ? 0.2 : 0.12),
-                            borderRadius: BorderRadius.circular(8),
+                            color: const Color(0xFF10B981).withValues(alpha: isDark ? 0.16 : 0.1),
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(Icons.fingerprint_rounded, color: isDark ? AppColors.incomeDark : AppColors.incomeLight, size: 17),
+                          child: const Icon(Icons.fingerprint_rounded, color: Color(0xFF10B981), size: 18),
                         ),
                         title: Text(
                           'Buka dengan ${lockState.biometricLabel}',
-                          style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: Text(
-                          'Buka kunci cepat menggunakan biometrik tanpa mengetik PIN',
-                          style: AppTypography.caption.copyWith(color: textSecondary),
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w500,
+                            color: isDark ? Colors.white : AppColors.textPrimaryLight,
+                            letterSpacing: -0.2,
+                          ),
                         ),
                         onChanged: (val) {
                           unawaited(AppHaptics.light());
@@ -963,77 +967,64 @@ class ProfileScreen extends ConsumerWidget {
                     ],
                   ],
 
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // Ubah Kata Sandi Akun
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildActionTile(
                     icon: Icons.lock_reset_rounded,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Ubah Kata Sandi',
-                    value: 'Kirim tautan reset kata sandi ke email Anda',
                     isDark: isDark,
-                    showChevron: true,
                     onTap: () => _sendPasswordResetEmail(context, ref, email),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
 
-              // Group 4: BANTUAN & INFORMASI (Fitur yang Dibutuhkan Pengguna Umum)
+              // Group 4: BANTUAN & INFORMASI
               _buildSectionHeader('BANTUAN & INFORMASI', isDark),
               _buildGroupCard(
                 isDark: isDark,
                 borderColor: borderColor,
                 cardColor: cardColor,
                 children: [
-                  // Pusat Bantuan / FAQ
-                  _buildProfileTile(
+                  _buildActionTile(
                     icon: Icons.help_outline_rounded,
+                    iconColor: const Color(0xFF8B5CF6),
                     title: 'Pusat Bantuan & FAQ',
-                    value: 'Panduan OCR struk, multi-rekening & mutasi',
                     isDark: isDark,
-                    showChevron: true,
                     onTap: () => _showHelpCenterModal(context),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // Hubungi Dukungan CS
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildActionTile(
                     icon: Icons.support_agent_rounded,
+                    iconColor: const Color(0xFF0EA5E9),
                     title: 'Hubungi Dukungan',
-                    value: 'Kirim pesan atau masukan ke tim bantuan',
                     isDark: isDark,
-                    showChevron: true,
                     onTap: () => _showContactSupportModal(context),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // Kebijakan Privasi
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildActionTile(
                     icon: Icons.privacy_tip_outlined,
+                    iconColor: const Color(0xFF14B8A6),
                     title: 'Kebijakan Privasi',
-                    value: 'Perlindungan kerahasiaan data finansial Anda',
                     isDark: isDark,
-                    showChevron: true,
                     onTap: () => _showPrivacyPolicyModal(context),
                   ),
-                  Divider(height: 1, thickness: 0.6, indent: 52, color: dividerColor),
-
-                  // Tentang Aplikasi
-                  _buildProfileTile(
+                  Divider(height: 1, thickness: 0.6, indent: 56, color: dividerColor),
+                  _buildActionTile(
                     icon: Icons.info_outline_rounded,
+                    iconColor: const Color(0xFF3B82F6),
                     title: 'Tentang Aplikasi',
-                    value: 'MyFinance v1.0.0 • Arsitektur Presisi',
                     isDark: isDark,
-                    showChevron: true,
+                    trailingText: 'v1.0.0',
                     onTap: () => _showAboutAppModal(context),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 28),
 
-              // Group 5: TOMBOL KELUAR (Sign Out)
+              // Group 5: TOMBOL KELUAR
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
@@ -1052,11 +1043,11 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(
-                      color: (isDark ? AppColors.expenseDark : AppColors.expenseLight).withValues(alpha: 0.4),
+                      color: (isDark ? AppColors.expenseDark : AppColors.expenseLight).withValues(alpha: 0.35),
                       width: 0.8,
                     ),
                     backgroundColor: (isDark ? AppColors.expenseDark : AppColors.expenseLight).withValues(alpha: 0.06),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -1096,21 +1087,88 @@ class ProfileScreen extends ConsumerWidget {
 
   Widget _buildSectionHeader(String title, bool isDark) {
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      padding: const EdgeInsets.only(left: 6, bottom: 8),
       child: Text(
         title,
-        style: AppTypography.caption.copyWith(
+        style: TextStyle(
           letterSpacing: 0.8,
           fontWeight: FontWeight.w600,
-          color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-          fontSize: 12,
+          color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+          fontSize: 11.5,
         ),
       ),
     );
   }
 
-  Widget _buildProfileTile({
+  /// Tile Aksi Ringan & Bersih (Single-Line Action Tile)
+  Widget _buildActionTile({
     required IconData icon,
+    required Color iconColor,
+    required String title,
+    required bool isDark,
+    VoidCallback? onTap,
+    String? trailingText,
+    bool showChevron = true,
+  }) {
+    final textPrimary = isDark ? Colors.white : AppColors.textPrimaryLight;
+    final textSecondary = isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
+    final iconBg = iconColor.withValues(alpha: isDark ? 0.15 : 0.10);
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12.5),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: iconBg,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, size: 18, color: iconColor),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  color: textPrimary,
+                  letterSpacing: -0.2,
+                ),
+              ),
+            ),
+            if (trailingText != null) ...[
+              Text(
+                trailingText,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(width: 6),
+            ],
+            if (showChevron)
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: textSecondary.withValues(alpha: 0.6),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Tile Informasi Data (Key-Value Info Tile)
+  Widget _buildInfoTile({
+    required IconData icon,
+    required Color iconColor,
     required String title,
     required String value,
     required bool isDark,
@@ -1119,40 +1177,48 @@ class ProfileScreen extends ConsumerWidget {
     String? trailingBadge,
     bool showChevron = false,
   }) {
-    final textPrimary = isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight;
-    final textSecondary = isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
+    final textPrimary = isDark ? Colors.white : AppColors.textPrimaryLight;
+    final textSecondary = isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
+    final iconBg = iconColor.withValues(alpha: isDark ? 0.15 : 0.10);
 
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11.5),
         child: Row(
           children: [
             Container(
-              width: 32,
-              height: 32,
+              width: 34,
+              height: 34,
               decoration: BoxDecoration(
-                color: (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight).withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(8),
+                color: iconBg,
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, size: 17, color: textPrimary),
+              child: Icon(icon, size: 18, color: iconColor),
             ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
-                    style: AppTypography.caption.copyWith(color: textSecondary, fontSize: 11),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 1.5),
                   Text(
                     value,
-                    style: AppTypography.bodyMedium.copyWith(
+                    style: TextStyle(
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: textPrimary,
+                      letterSpacing: -0.2,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1164,7 +1230,7 @@ class ProfileScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: 0.1),
+                  color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -1176,15 +1242,18 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+              const SizedBox(width: 4),
             ],
             if (trailing != null) ...[
-              const SizedBox(width: 8),
               trailing,
+              const SizedBox(width: 4),
             ],
-            if (showChevron) ...[
-              const SizedBox(width: 6),
-              Icon(Icons.chevron_right_rounded, size: 18, color: textSecondary),
-            ],
+            if (showChevron)
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: textSecondary.withValues(alpha: 0.6),
+              ),
           ],
         ),
       ),
