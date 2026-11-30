@@ -46,11 +46,18 @@
   <script src="sql-wasm.js"></script>
   <script src="tesseract.min.js"></script>
   <script>
-    // Always clear service workers on load to avoid stale JS caching during local preview
+    // Always clear service workers and caches on load to avoid stale JS caching during local preview
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let registration of registrations) {
           registration.unregister();
+        }
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(function(names) {
+        for (let name of names) {
+          caches.delete(name);
         }
       });
     }

@@ -19,7 +19,7 @@ import '../../../security/presentation/widgets/pin_verify_sheet.dart';
 /// Halaman Profil Pengguna — MyFinance Minimal & Clean UI.
 ///
 /// Desain Ringan & Elegan:
-/// - Hero Profile Avatar dengan inisial dan badge status cloud.
+/// - Hero Profile Avatar dengan inisial, nama, dan email pengguna.
 /// - Tile aksi sederhana satu baris (single-line) tanpa deskripsi panjang terpotong.
 /// - Informasi Akun terstruktur rapi.
 /// - Penyimpanan Cloud yang informatif dengan pembersih cache perangkat.
@@ -708,40 +708,6 @@ class ProfileScreen extends ConsumerWidget {
                         textAlign: TextAlign.center,
                       ),
                     ],
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                        border: Border.all(
-                          color: (isDark ? AppColors.incomeDark : AppColors.incomeLight).withValues(alpha: 0.3),
-                          width: 0.8,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: isDark ? AppColors.incomeDark : AppColors.incomeLight,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            'Sesi Cloud Aktif',
-                            style: AppTypography.caption.copyWith(
-                              color: isDark ? AppColors.incomeDark : AppColors.incomeLight,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),

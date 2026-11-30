@@ -44,8 +44,8 @@ void main() {
       expect(find.text('Profil Pengguna'), findsOneWidget);
       expect(find.text('Bree Zidaniro'), findsWidgets);
       expect(find.text('bree@myfinance.app'), findsWidgets);
-      expect(find.text('Sesi Cloud Aktif'), findsOneWidget);
       expect(find.text('Akun Cloud Terverifikasi'), findsNothing);
+      expect(find.text('Sesi Cloud Aktif'), findsNothing);
 
       // Section 1: Informasi Akun
       expect(find.text('INFORMASI AKUN'), findsOneWidget);
